@@ -1,0 +1,15 @@
+<launch>
+    <!--- Run move_base -->
+    <node pkg="detector" type="detector_node" name="detector_node" output="screen">
+        <param name="conf_threshold" value="0.6"/>
+        <param name="nms_threshold"  value="0.45"/>
+        <param name="model_path"  type="string" value="$(find detector)/models/test_int8.rknn"/>
+        <param name="labels_path" type="string" value="$(find detector)/models/test_labels.txt"/>
+        <param name="video_path"  type="string" value="/dev/video10"/> <!-- 将 value 改为 "/dev/video10" 调用USB摄像头 -->  <!--"$(find detector)/tennis.mp4"-->
+        <param name="output_path" type="string" value="$(find detector)/picture.mp4"/>
+        <param name="is_async"      value="true"/>
+        <param name="is_zero_copy"  value="true"/>
+        <param name="is_save_video" value="true"/>
+    </node>
+
+</launch>
